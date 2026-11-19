@@ -22,6 +22,7 @@ from fetch_apify import (  # noqa: E402  riuso della logica di retry
     MAX_LISTINGS,
     SEARCH_URL,
     fetch_with_retry,
+    registra_guasto,
 )
 
 ACTOR_ID = os.environ.get("MEMO23_ACTOR_ID", "p9QZzUdBCGXMDuKad")
@@ -48,6 +49,7 @@ def main() -> int:
         http_code, raw = fetch_with_retry(url, body)
     except RuntimeError as e:
         print(f"INFRA: tutti i {MAX_ATTEMPTS} tentativi falliti: {e}", file=sys.stderr)
+        registra_guasto("memo23", None, b"", str(e))
         return 6
 
     if http_code != 201:
@@ -55,6 +57,7 @@ def main() -> int:
             f"INFRA: HTTP {http_code}\nBody (first 500): {raw[:500].decode('utf-8', errors='replace')}",
             file=sys.stderr,
         )
+        registra_guasto("memo23", http_code, raw)
         return 2
 
     try:
@@ -65,6 +68,7 @@ def main() -> int:
 
     if not isinstance(data, list) or not data:
         print(f"INFRA: empty or non-list response: {str(data)[:500]}", file=sys.stderr)
+        registra_guasto("memo23", 201, b"", "nessun annuncio restituito")
         return 4
 
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:

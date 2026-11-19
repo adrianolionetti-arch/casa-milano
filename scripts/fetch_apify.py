@@ -49,6 +49,37 @@ def _is_run_failed(http_code: int, raw: bytes) -> bool:
         return False
 
 
+GUASTI_PATH = "/tmp/apify_guasti.jsonl"
+
+
+def registra_guasto(actor: str, http_code: int | None, raw: bytes | str = b"", dettaglio: str = "") -> None:
+    """Annota perché un actor non ha prodotto dati, per la mail INFRA.
+
+    La causa decide cosa deve fare Adriano: un token rifiutato va sostituito,
+    i crediti esauriti vanno attesi o comprati, un actor vuoto di solito si
+    risolve da solo. Prima la mail diceva solo "Apify failure" in tutti i casi.
+    """
+    if isinstance(raw, bytes):
+        raw = raw.decode("utf-8", errors="replace")
+    tipo = ""
+    try:
+        tipo = (json.loads(raw).get("error") or {}).get("type", "")
+    except Exception:
+        pass
+    t = (tipo + " " + raw[:300]).lower()
+    if http_code == 401 or ("token" in t and "not" in t):
+        causa = "token"
+    elif http_code == 402 or any(k in t for k in ("usage", "credit", "payment", "limit-reached", "exceeded")):
+        causa = "crediti"
+    elif http_code is None and "network error" in dettaglio:
+        causa = "rete"
+    else:
+        causa = "actor"
+    riga = {"actor": actor, "causa": causa, "http": http_code, "tipo": tipo, "dettaglio": dettaglio[:200]}
+    with open(GUASTI_PATH, "a", encoding="utf-8") as f:
+        f.write(json.dumps(riga, ensure_ascii=False) + "\n")
+
+
 def fetch_with_retry(url: str, body: bytes) -> tuple[int, bytes]:
     """POST con retry su HTTP 408/429/5xx e su HTTP 400 con run-failed.
     Ritorna (http_code, raw_bytes).
@@ -103,6 +134,7 @@ def main() -> int:
         http_code, raw = fetch_with_retry(url, body)
     except RuntimeError as e:
         print(f"INFRA: tutti i {MAX_ATTEMPTS} tentativi falliti: {e}", file=sys.stderr)
+        registra_guasto("azzouzana", None, b"", str(e))
         return 6
 
     if http_code != 201:
@@ -110,6 +142,7 @@ def main() -> int:
             f"INFRA: HTTP {http_code}\nBody (first 500): {raw[:500].decode('utf-8', errors='replace')}",
             file=sys.stderr,
         )
+        registra_guasto("azzouzana", http_code, raw)
         return 2
 
     try:
@@ -123,6 +156,7 @@ def main() -> int:
 
     if not isinstance(data, list) or len(data) == 0:
         print(f"INFRA: empty or non-list response: {str(data)[:500]}", file=sys.stderr)
+        registra_guasto("azzouzana", 201, b"", "nessun annuncio restituito")
         return 4
 
     valid = [it for it in data if isinstance(it, dict) and it.get("id") and it.get("directLink")]
