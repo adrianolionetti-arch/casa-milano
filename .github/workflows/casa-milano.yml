@@ -66,6 +66,8 @@ jobs:
           GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
           GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           GMAIL_FROM: ${{ secrets.GMAIL_FROM }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GMAIL_SMTP_USER: adrianolionetti@gmail.com
         # La causa (token, crediti, actor vuoto, rete) finisce nell'oggetto,
         # registrata da registra_guasto() in fetch_apify.py.
         run: python3 scripts/infra_email.py "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" || true
@@ -76,6 +78,8 @@ jobs:
           GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
           GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
           GMAIL_FROM: ${{ secrets.GMAIL_FROM }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          GMAIL_SMTP_USER: adrianolionetti@gmail.com
           DASHBOARD_URL: https://adrianolionetti-arch.github.io/casa-milano/
         run: python3 scripts/process_session.py
 

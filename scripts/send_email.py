@@ -7,7 +7,14 @@ Uso:
     python3 scripts/send_email.py SUBJECT BODY_HTML_PATH
     python3 scripts/send_email.py "🏠 Sessione completata" /tmp/body.html
 
-Env richiesti: GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET, GMAIL_REFRESH_TOKEN, GMAIL_FROM.
+Due modi di invio:
+- SMTP dal Gmail personale, se c'è GMAIL_APP_PASSWORD (con GMAIL_SMTP_USER).
+  È il modo predefinito dal dicembre 2026: dal 12/11 il refresh token OAuth
+  della casella di lavoro risultava revocato (invalid_grant) e nessuna mail
+  partiva. Una password per le app del Gmail personale non dipende dalle
+  credenziali di lavoro.
+- Gmail API via OAuth, altrimenti: GMAIL_CLIENT_ID, GMAIL_CLIENT_SECRET,
+  GMAIL_REFRESH_TOKEN, GMAIL_FROM.
 Destinatari: adrianolionetti@gmail.com, alessia.curtopelle@gmail.com.
 Stampa il messageId Gmail su stdout in caso di successo; exit code 0.
 Stampa l'errore su stderr; exit code != 0.
@@ -15,16 +22,43 @@ Stampa l'errore su stderr; exit code != 0.
 import base64
 import json
 import os
+import smtplib
 import sys
 import urllib.parse
 import urllib.request
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
+from email.utils import make_msgid
 
 TO = "adrianolionetti@gmail.com, alessia.curtopelle@gmail.com"
 
 
+def invia_smtp(subject: str, body_html: str, user: str, app_password: str) -> int:
+    """Invio dal Gmail personale con una password per le app."""
+    msg = MIMEMultipart("alternative")
+    msg["Subject"] = subject
+    msg["From"] = user
+    msg["To"] = TO
+    msg["Message-ID"] = make_msgid(domain="gmail.com")
+    msg.attach(MIMEText(body_html, "html", "utf-8"))
+    try:
+        with smtplib.SMTP_SSL("smtp.gmail.com", 465, timeout=30) as server:
+            server.login(user, app_password)
+            server.send_message(msg)
+    except Exception as e:
+        print(f"ERROR: invio SMTP fallito: {e}", file=sys.stderr)
+        return 5
+    print(msg["Message-ID"].strip("<>"))
+    return 0
+
+
 def main(subject: str, body_html_path: str) -> int:
+    app_password = os.environ.get("GMAIL_APP_PASSWORD", "").replace(" ", "")
+    if app_password:
+        user = os.environ.get("GMAIL_SMTP_USER") or "adrianolionetti@gmail.com"
+        with open(body_html_path, encoding="utf-8") as f:
+            return invia_smtp(subject, f.read(), user, app_password)
+
     for var in ("GMAIL_CLIENT_ID", "GMAIL_CLIENT_SECRET", "GMAIL_REFRESH_TOKEN", "GMAIL_FROM"):
         if not os.environ.get(var):
             print(f"ERROR: env {var} mancante", file=sys.stderr)
