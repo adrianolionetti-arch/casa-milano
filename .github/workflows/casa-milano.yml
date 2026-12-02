@@ -108,3 +108,11 @@ jobs:
           done
           echo "Push fallito dopo 5 tentativi"
           exit 1
+
+      - name: Controlla invio email
+        if: always()
+        run: |
+          if [ -s /tmp/email_fallita.txt ]; then
+            echo "::error::La mail non è partita: $(head -1 /tmp/email_fallita.txt)"
+            exit 1
+          fi

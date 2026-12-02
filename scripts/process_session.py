@@ -742,6 +742,13 @@ def main() -> int:
         print("Retry email...", file=sys.stderr)
         mid = send_email(subject, body)
     stats["email_message_id"] = mid
+    if not mid:
+        # Dal 12/11 al 02/12/2026 nessuna mail è partita (token Gmail revocato)
+        # e i run risultavano riusciti: la traccia fa fallire l'ultimo step
+        # del workflow, dopo dashboard e commit, così arriva la notifica di
+        # GitHub, che non passa da Gmail.
+        with open("/tmp/email_fallita.txt", "a", encoding="utf-8") as f:
+            f.write("digest giornaliero non inviato: vedi 'Email FAIL' nel log\n")
 
     # Report
     write_report(stats, today_str)
