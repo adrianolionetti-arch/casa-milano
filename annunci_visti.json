@@ -2,9 +2,9 @@
   "meta": {
     "creato": "2026-04-24",
     "descrizione": "Database degli annunci già processati. Gestito automaticamente dall'agente.",
-    "ultima_sessione": "2026-12-19T11:16:36.575039",
-    "ultimo_aggiornamento": "2026-12-19",
-    "totale_annunci": 3215,
+    "ultima_sessione": "2026-12-20T11:26:11.717712",
+    "ultimo_aggiornamento": "2026-12-20",
+    "totale_annunci": 3216,
     "last_updated": "2026-05-29",
     "reset": {
       "date": "2026-05-18",
@@ -59962,6 +59962,36 @@
       "data_vista": "2026-12-19",
       "notificato": true,
       "note": "ESCLUSO — asta o vendita giudiziaria"
+    },
+    {
+      "id": "immobiliare-135800329",
+      "source": "immobiliare",
+      "url": "https://www.immobiliare.it/annunci/135800329/",
+      "titolo": "Appartamento, Via Chianciano, 3, Milano, Affori",
+      "tipologia": "Appartamento | Intera proprietà | Classe immobile media",
+      "prezzo": 390000,
+      "mq": 115,
+      "locali": 3,
+      "bagni": 1,
+      "piano": "4",
+      "ascensore": true,
+      "zona": "Affori",
+      "indirizzo": "Via Chianciano, 3, Milano",
+      "descrizione": "Via Chianciano\nNel cuore di Affori, a Milano, proponiamo un ampio trilocale da personalizzare, situato al quarto piano di un edificio anni '60 dotato di ascensore e servizio di portineria. La soluzione gode di una tripla esposizione che garantisce luce naturale in ogni ambiente durante tutta la giornata.L'ingresso conduce a una cucina abitabile con balcone, ideale per i momenti di relax all'aperto. Il doppio soggiorno, spazioso e accogliente, è completato da un balcone angolare. La zona notte comprende due camere da letto ben illuminate e un bagno finestrato.Completano la proprietà un comodo solaio e una cantina di pertinenza. Nel condominio è inoltre disponibile un posto auto ad uso condominiale.\nUna soluzione ideale per chi cerca spazio, luce, verde e praticità, a due passi da servizi, parchi e mezzi pubblici.\nOgni agenzia ha un proprio titolare ed è autonoma. Le presenti informazioni non costituiscono elemento contrattuale.",
+      "agenzia": "Affiliato Tecnorete: STUDIO QUATTRO SRL",
+      "agenzia_indirizzo": "Via Astesani 4, Milano",
+      "foto_url": "https://pwm.im-cdn.it/image/2083354217/xxl.jpg",
+      "lat": 45.5152,
+      "lon": 9.17654,
+      "data_pubblicazione": "2026-12-19",
+      "balcone": true,
+      "box": false,
+      "classe_energetica": "F",
+      "venduto": false,
+      "punteggio": 6.25,
+      "data_vista": "2026-12-20",
+      "notificato": true,
+      "note": ""
     }
   ]
 }
