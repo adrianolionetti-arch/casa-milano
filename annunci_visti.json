@@ -2,9 +2,9 @@
   "meta": {
     "creato": "2026-04-24",
     "descrizione": "Database degli annunci già processati. Gestito automaticamente dall'agente.",
-    "ultima_sessione": "2026-12-26T12:11:05.518258",
-    "ultimo_aggiornamento": "2026-12-26",
-    "totale_annunci": 3287,
+    "ultima_sessione": "2026-12-27T12:24:57.824005",
+    "ultimo_aggiornamento": "2026-12-27",
+    "totale_annunci": 3288,
     "last_updated": "2026-05-29",
     "reset": {
       "date": "2026-05-18",
@@ -62122,6 +62122,36 @@
       "data_vista": "2026-12-25",
       "notificato": false,
       "note": "Score 5.25 — sotto soglia 5.5"
+    },
+    {
+      "id": "immobiliare-135965853",
+      "source": "immobiliare",
+      "url": "https://www.immobiliare.it/annunci/135965853/",
+      "titolo": "Appartamento, Viale Enrico Fermi, 25, Milano, Dergano",
+      "tipologia": "Appartamento | Intera proprietà | Classe immobile economica",
+      "prezzo": 265500,
+      "mq": 118,
+      "locali": 4,
+      "bagni": null,
+      "piano": "3",
+      "ascensore": true,
+      "zona": "Dergano",
+      "indirizzo": "Viale Enrico Fermi, 25, Milano",
+      "descrizione": "Descrizione del bene\nUnità immobiliare in Comune di Milano, in edificio di nove piani fuori terra, oltre a piano\ncopertura e piano interrato, con accesso pedonale e carraio da Via Cannero 20, facente\nparte di un complesso residenziale costituito da quattro edifici, edificato alla fine degli anni Sessanta.\nTrattasi di appartamento ad uso abitazione posto al piano terzo (quarto fuori terra) del\n“fabbricato 1”, scala B, composto da quattro locali (originariamente cinque) oltre servizi e\nbalconi, con annessa cantina al piano interrato.\nDal confronto con gli elaborati di progetto si rileva che originariamente la cucina costituiva un locale autonomo, erano presenti due ripostigli ed un solo servizio igienico; attualmente uno dei ripostigli è stato trasformato in secondo bagno.\n\nUn'opportunità immobiliare a Milano, dove posizione e potenziale si incontrano.\n\nNel contesto urbano di Milano, in Viale Enrico Fermi 25, si presenta un'interessante opportunità di acquisto all'asta, ideale per chi de",
+      "agenzia": "P.F. Immobiliare Srls",
+      "agenzia_indirizzo": "viale papa Giovanni XXIII, 106, Bergamo",
+      "foto_url": "https://pwm.im-cdn.it/image/2087017051/xxl.jpg",
+      "lat": 45.50476837,
+      "lon": 9.18375015,
+      "data_pubblicazione": "2026-12-27",
+      "balcone": true,
+      "box": false,
+      "classe_energetica": null,
+      "venduto": false,
+      "punteggio": 0,
+      "data_vista": "2026-12-27",
+      "notificato": true,
+      "note": "ESCLUSO — asta o vendita giudiziaria"
     }
   ]
 }
